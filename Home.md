@@ -53,7 +53,7 @@ func Store(sectionId string, data []byte, size int, offset int)
 ```
 
 - notice
-  - please note that: `Store()` is asynchronous operation. when `Store()` had been called, it will returns immediately.
+  - please note that: `Store()` is asynchronous operation. when `Store()` has been called, it will returns immediately.
 
 ### `Load()`
 
