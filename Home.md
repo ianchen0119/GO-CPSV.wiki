@@ -58,7 +58,7 @@ func Store(sectionId string, data []byte, size int, offset int)
 ### `Load()`
 
 ```go=
-func Load(sectionId string, offset uint32, dataSize int) return readData []byte
+func Load(sectionId string, offset uint32, dataSize int) return (readData []byte, err error)
 ```
 
 ### `GetSize()`
