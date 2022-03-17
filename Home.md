@@ -4,7 +4,36 @@
 
 ## Overview with container
 
-![](https://i.imgur.com/KWEUWzM.png)
+![](https://i.imgur.com/gh7hzVO.png)
+
+### how to build OpenSAF Environment?
+
+`GO-CPSV` provides the `Dockerfile`, which contains all tool-chain for running OpenSAF.  
+
+build the docker image:
+```shell
+$ docker build .
+```
+
+get the image id:
+
+```shell
+$ docker image ls
+```
+
+build the container, which name is `SC-1`：
+
+```
+NODE=SC-1 && docker run -t --name \$NODE -h \$NODE -v /home/ianchen0119/sharedfs:/etc/opensaf/sharedfs -i <img>
+```
+
+After the container be launched sucessfully, we can interact with the container by using shell.
+
+Moreover, you need to initiate the OpenSAF service in each times you re-start the container:
+```sh=
+root@SC-1:/home/opensaf# /etc/init.d/opensafd start
+Starting OpenSAF Services (Using TCP): * 
+```
 
 ## API
 
@@ -23,7 +52,7 @@ func Start(ckptName string)
 func Store(sectionId string, data []byte, size int, offset int)
 ```
 
-- note
+- notice
   - please note that: `Store()` is asynchronous operation. when `Store()` had been called, it will returns immediately.
 
 ### `Load()`
