@@ -61,6 +61,21 @@ func Store(sectionId string, data []byte, size int, offset int)
 func Load(sectionId string, offset uint32, dataSize int) return (readData []byte, err error)
 ```
 
+### `NonFixedStore()`
+
+```go=
+func NonFixedStore(sectionId string, data []byte, size int)
+```
+- usage
+  - `NonFixedStore()` can be used to store the non-fixed-length data into checkpoint, e.g. json, protobuf.
+  - After `NonFixedStore()` be invoked, you should calling `NonFixedLoad()` for obtaining the data.
+
+### `NonFixedLoad()`
+
+```go=
+func NonFixedLoad(sectionId string) return (readData []byte, err error)
+```
+
 ### `GetSize()`
 
 ```go=
