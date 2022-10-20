@@ -37,7 +37,16 @@ Starting OpenSAF Services (Using TCP): *
 
 ## API
 
-### `Start()`
+### `SetStorageProvider()`
+
+```go=
+func SetStorageProvider(collName string, db string)
+```
+- usage:
+  - This method will start the storage service that you specified.
+  - For example: `SetStorageProvider("ckpt", "cpsv")` is equal to `Start("ckpt")`
+
+### [cpsv only] `Start()`
 
 ```go=
 func Start(ckptName string)
