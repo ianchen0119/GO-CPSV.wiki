@@ -91,4 +91,4 @@ func NonFixedLoad(sectionId string) return (readData []byte, err error)
 func GetSize(i interface{}) return sizeOfInterface int
 ```
 - usage
-  - GO-CPSV only allows users to store fixed-length data into Checkpoint, so you can call `GetSize()` to evaluate the size of data that you want to save.
+  - GO-CPSV allows users to store fixed-length data into Checkpoint, so you can call `GetSize()` to evaluate the size of data that you want to save.
