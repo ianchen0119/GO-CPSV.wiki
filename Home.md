@@ -49,12 +49,14 @@ func SetStorageProvider(collName string, db string)
 ### [cpsv only] `Start()`
 
 ```go=
-func Start(ckptName string)
+func Start(ckptName string, ops ...func(*CkptOps))
 ```
 - usage
   - This method has to be called before calling `Store()` or `Load()`
   - `ckptName` should adhere the format `"safCkpt={YOUR_CKPT_NAME},safApp=safCkptService"`
-
+- functional operations:
+  - `SetSectionNum(int)`
+  - `SetSectionSize(int)`
 ### `Store()`
 
 ```go=
