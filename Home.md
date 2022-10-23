@@ -57,6 +57,17 @@ func Start(ckptName string, ops ...func(*CkptOps))
 - functional operations:
   - `SetSectionNum(int)`
   - `SetSectionSize(int)`
+
+### [cpsv only] `Destroy()`
+
+```go=
+func Destroy()
+```
+
+- usage
+  - Before the application exits, the `Destroy()` function should be called to stop the dispatcher goroutine (graceful shutdown).
+- This API belongs blocking I/O (Blocking the main goroutine until the dispatcher gets stopped).
+
 ### `Store()`
 
 ```go=
